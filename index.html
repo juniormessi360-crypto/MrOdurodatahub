@@ -2,146 +2,269 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MrOduro Data Hub</title>
-<script src="https://js.paystack.co/v1/inline.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRODURO DATA HUB</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:20px}
-.box{max-width:480px;margin:auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-h1{text-align:center;color:#0b3d91;margin-bottom:5px}
-p{text-align:center;color:#555}
-label{font-weight:bold;display:block;margin-top:16px}
-select,input{width:100%;padding:13px;margin-top:6px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:15px;margin-top:22px;background:#0b3d91;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold}
-#msg{text-align:center;margin-top:16px;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(135deg,#ffffff,#e0f7fa,#fff8e1,#fce4ec);color:#222;min-height:100vh;padding:18px}
+.wrap{max-width:640px;margin:auto}
+.header{text-align:center;padding:25px 10px}
+.header h1{font-size:34px;background:linear-gradient(90deg,#f59e0b,#e60000,#0033a0,#00a884);-webkit-background-clip:text;color:transparent}
+.header p{color:#555;margin-top:6px;font-weight:600}
+.speed{margin:15px auto;padding:14px;border-radius:14px;text-align:center;font-weight:800;max-width:540px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.speed.fast{background:#c8f7c5;color:#14532d}.speed.medium{background:#fff3b0;color:#713f12}.speed.slow{background:#ffd6d6;color:#7f1d1d}
+.card{background:white;border-radius:22px;padding:25px;box-shadow:0 18px 45px rgba(0,0,0,.13);border:1px solid #eef2f7}
+.networks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.network{border:none;border-radius:16px;padding:24px 5px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+.mtnBtn{background:linear-gradient(135deg,#ffe066,#ffcc00)}.telecelBtn{background:linear-gradient(135deg,#ff5252,#e60000);color:#fff}.atBtn{background:linear-gradient(135deg,#2979ff,#0033a0);color:#fff}
+.voucherBtn{width:100%;border:none;border-radius:16px;padding:20px;font-size:18px;font-weight:900;cursor:pointer;color:white;background:linear-gradient(135deg,#7c3aed,#ec4899,#f59e0b);box-shadow:0 12px 25px rgba(124,58,237,.3);margin-bottom:16px}
+.page{display:none}.page.active{display:block}
+.banner{border-radius:16px;padding:22px;text-align:center;margin-bottom:18px}
+.banner.mtn{background:linear-gradient(135deg,#ffe066,#ffcc00)}.banner.telecel{background:linear-gradient(135deg,#ff5252,#e60000);color:white}.banner.at{background:linear-gradient(135deg,#2979ff,#0033a0);color:white}
+.banner h2{font-size:30px}
+.bundles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bundle{border:2px solid #e5e7eb;border-radius:14px;padding:16px;text-align:center;cursor:pointer;background:#f9fafb}
+.bundle b{font-size:21px;display:block}.bundle span{font-weight:800;color:#00796b}
+.bundle.selected{border-color:#00a884;background:#e8f5e9;outline:3px solid #00a884}
+label{font-weight:800;display:block;margin:16px 0 6px}
+input,select{width:100%;padding:13px;border:2px solid #d1d5db;border-radius:10px;font-size:15px;background:white}
+button.main{width:100%;padding:15px;border:none;border-radius:11px;background:linear-gradient(135deg,#00c853,#00a884);color:white;font-size:17px;font-weight:900;margin-top:14px;cursor:pointer}
+button.help{width:100%;padding:14px;border:none;border-radius:11px;background:#25D366;color:white;font-size:16px;font-weight:900;margin-top:10px;cursor:pointer}
+button.back,button.adminBtn{width:100%;padding:13px;border-radius:11px;margin-top:10px;font-weight:800;cursor:pointer}
+button.back{background:white;border:2px solid #00796b;color:#00796b}
+button.adminBtn{background:#111827;color:white;border:none}
+.summary{display:none;background:#e8f5e9;border-left:5px solid #00a884;padding:15px;border-radius:10px;line-height:1.7;margin-top:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.stat{background:#f3f4f6;border-radius:14px;padding:16px;text-align:center}.stat b{font-size:24px;display:block;color:#00796b}
+.order{border:1px solid #e5e7eb;border-radius:12px;padding:13px;margin:10px 0;line-height:1.6;font-size:14px}
+.note{background:#fff3e0;border-left:5px solid #ff9800;padding:13px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#666;font-size:12px;padding:20px;line-height:1.6}
+.wa{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;z-index:99;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modalBox{background:white;border-radius:22px;padding:35px 25px;text-align:center;max-width:420px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.modalBox h2{font-size:32px;margin-bottom:10px}
+.modalBox p{color:#555;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>MrOduro Data Hub</h1>
-<p>Fast and affordable data bundles</p>
+<div class="wrap">
+  <div class="header">
+    <div id="secretLogo" style="font-size:52px;cursor:pointer" onclick="secretTap()">📶</div>
+    <h1>MRODURO DATA HUB</h1>
+    <p>Affordable Ghana Data • Pay Securely on Site</p>
+  </div>
+  <div id="speedBox" class="speed fast">🟢 Data Delivery: FAST</div>
 
-<label>Network</label>
-<select id="network" onchange="loadBundles()">
-<option value="MTN">MTN</option>
-<option value="Telecel">Telecel</option>
-<option value="AirtelTigo">AirtelTigo</option>
-</select>
+  <section id="home" class="page active">
+    <div class="card">
+      <h2 style="text-align:center;margin-bottom:18px">Select Your Network</h2>
+      <div class="networks">
+        <button class="network mtnBtn" onclick="openNetwork('MTN')">MTN</button>
+        <button class="network telecelBtn" onclick="openNetwork('Telecel')">Telecel</button>
+        <button class="network atBtn" onclick="openNetwork('AT')">AT</button>
+      </div>
+      <button class="voucherBtn" onclick="comingSoon()">🎓 BECE & WASSCE Result Checkers</button>
+      <div class="note"><b>How it works:</b> Select network → select bundle → enter number → pay with MoMo/Card on this site → data delivered after payment.</div>
+      <button class="help" onclick="contactWhatsApp()">💬 Need Help? Chat 0240464380</button>
+    </div>
+  </section>
 
-<label>Bundle</label>
-<select id="bundle"></select>
+  <section id="networkPage" class="page">
+    <div class="card">
+      <div id="banner" class="banner mtn"><h2 id="networkTitle">MTN DATA</h2><p>Select your affordable bundle</p></div>
+      <div class="bundles" id="bundles"></div>
+      <label>Phone Number to Receive Data *</label>
+      <input id="phone" type="tel" maxlength="10" placeholder="e.g. 0240464380" oninput="updateSummary()">
+      <label>Your Name *</label>
+      <input id="name" placeholder="e.g. Kwame Mensah">
+      <label>Email for Receipt *</label>
+      <input id="email" type="email" placeholder="e.g. kwame@gmail.com">
+      <div class="summary" id="summary"></div>
+      <button class="main" onclick="payOnSite()">💳 Pay Now on Site</button>
+      <button class="help" onclick="contactWhatsApp()">💬 Need Help? WhatsApp Us</button>
+      <button class="back" onclick="show('home')">⬅ Back</button>
+    </div>
+  </section>
 
-<label>Phone Number</label>
-<input id="phone" type="tel" placeholder="024xxxxxxx" maxlength="10">
+  <section id="adminLogin" class="page">
+    <div class="card">
+      <h2 style="text-align:center">🔐 Owner Login</h2>
+      <label>Admin Password</label>
+      <input id="adminPassword" type="password" placeholder="Enter password">
+      <button class="main" style="background:#111827" onclick="loginAdmin()">Login</button>
+      <button class="back" onclick="show('home')">⬅ Back</button>
+    </div>
+  </section>
 
-<button onclick="pay()">Buy Data</button>
-<div id="msg"></div>
+  <section id="admin" class="page">
+    <div class="card">
+      <h2 style="text-align:center">👑 MRODURO ADMIN</h2>
+      <div class="stats">
+        <div class="stat"><b id="totalOrders">0</b>Total Orders</div>
+        <div class="stat"><b id="totalSales">GH₵0</b>Total Sales</div>
+        <div class="stat"><b id="paidOrders">0</b>Paid</div>
+        <div class="stat"><b id="deliveredOrders">0</b>Delivered</div>
+      </div>
+      <label>Delivery Speed for Customers</label>
+      <select id="speedSelect" onchange="setSpeed(this.value)">
+        <option value="fast">🟢 Fast</option><option value="medium">🟡 Medium</option><option value="slow">🔴 Slow</option>
+      </select>
+      <h3 style="margin:20px 0 10px">Recent Orders</h3>
+      <div id="orders"></div>
+      <button class="back" onclick="clearOrders()">🗑️ Clear Orders</button>
+      <button class="adminBtn" onclick="show('home')">⬅ Back to Site</button>
+    </div>
+  </section>
+
+  <footer>© 2026 MRODURO DATA HUB<br>Secure payment by Paystack. Help: 0240464380<br>Not affiliated with MTN, Telecel or AT.</footer>
 </div>
 
+<div class="modal" id="comingSoonModal">
+  <div class="modalBox">
+    <div style="font-size:60px">🎓</div>
+    <h2>STAY TUNED 🔥</h2>
+    <h2>COMING SOON 👌</h2>
+    <p>BECE & WASSCE Result Checkers will be available soon on MRODURO DATA HUB.</p>
+    <button class="main" onclick="closeComingSoon()">Okay</button>
+    <button class="help" onclick="contactWhatsApp()">💬 Ask on WhatsApp</button>
+  </div>
+</div>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=233240464380&text=Hello%20MRODURO%20DATA%20HUB%2C%20I%20need%20help" target="_blank">💬</a>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-const PAYSTACK_PUBLIC_KEY = "pk_live_YOUR_PUBLIC_KEY_HERE";
+const PAYSTACK_PUBLIC_KEY = "pk_test_e7928cf3234b77b2f8147e8111bd6fb86084e4e1";
+const ADMIN_PASSWORD = "oduro123";
+const WHATSAPP_NUMBER = "233240464380";
 
-const PACKAGES = {
-  MTN: [
-    {name:"1GB", price:5.50},
-    {name:"2GB", price:11},
-    {name:"3GB", price:16.50},
-    {name:"5GB", price:27},
-    {name:"10GB", price:52}
-  ],
-  Telecel: [
-    {name:"1GB", price:5.50},
-    {name:"2GB", price:11},
-    {name:"5GB", price:27},
-    {name:"10GB", price:52}
-  ],
-  AirtelTigo: [
-    {name:"1GB", price:5.50},
-    {name:"2GB", price:11},
-    {name:"5GB", price:27},
-    {name:"10GB", price:52}
-  ]
+const PRICES={
+  MTN:[{size:"1GB",price:4.50},{size:"2GB",price:8.40},{size:"3GB",price:12.40},{size:"4GB",price:16.40},{size:"5GB",price:20.40},{size:"6GB",price:24.40},{size:"8GB",price:32.40},{size:"10GB",price:40.00},{size:"15GB",price:59.00},{size:"20GB",price:78.00},{size:"25GB",price:97.00},{size:"30GB",price:115.00},{size:"40GB",price:150.00},{size:"50GB",price:185.00}],
+  Telecel:[{size:"1GB",price:4.40},{size:"2GB",price:8.30},{size:"3GB",price:12.20},{size:"5GB",price:20.00},{size:"10GB",price:39.00},{size:"15GB",price:57.00},{size:"20GB",price:75.00},{size:"30GB",price:110.00},{size:"50GB",price:178.00}],
+  AT:[{size:"1GB",price:4.20},{size:"2GB",price:8.00},{size:"3GB",price:11.80},{size:"5GB",price:19.50},{size:"10GB",price:37.50},{size:"15GB",price:55.00},{size:"20GB",price:72.00},{size:"30GB",price:105.00},{size:"50GB",price:170.00}]
 };
+const PREFIXES={MTN:["024","025","053","054","055","059"],Telecel:["020","050"],AT:["026","027","056","057"]};
+let currentNetwork="",selectedBundle=null;
 
-function loadBundles(){
-  const network = document.getElementById("network").value;
-  const bundle = document.getElementById("bundle");
-  bundle.innerHTML = "";
-  PACKAGES[network].forEach(function(item){
-    const option = document.createElement("option");
-    option.value = item.name;
-    option.dataset.price = item.price;
-    option.textContent = item.name + " - GH₵" + item.price.toFixed(2);
-    bundle.appendChild(option);
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function contactWhatsApp(){window.open("https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hello MRODURO DATA HUB, I need help"),"_blank");}
+function comingSoon(){document.getElementById("comingSoonModal").style.display="flex";}
+function closeComingSoon(){document.getElementById("comingSoonModal").style.display="none";}
+
+function openNetwork(network){
+  currentNetwork=network;selectedBundle=null;
+  document.getElementById("banner").className="banner "+(network==="MTN"?"mtn":network==="Telecel"?"telecel":"at");
+  document.getElementById("networkTitle").textContent=network+" DATA";
+  const box=document.getElementById("bundles");box.innerHTML="";
+  PRICES[network].forEach(bundle=>{
+    const div=document.createElement("div");div.className="bundle";
+    div.innerHTML=`<b>${bundle.size}</b><span>GH₵ ${bundle.price.toFixed(2)}</span><br><small>Non-expiry</small>`;
+    div.onclick=()=>{selectedBundle=bundle;document.querySelectorAll(".bundle").forEach(b=>b.classList.remove("selected"));div.classList.add("selected");updateSummary();};
+    box.appendChild(div);
   });
+  updateSummary();show("networkPage");
 }
-loadBundles();
 
-function pay(){
-  const network = document.getElementById("network").value;
-  const bundleSelect = document.getElementById("bundle");
-  const bundle = bundleSelect.value;
-  const amount = Number(bundleSelect.selectedOptions[0].dataset.price);
-  const phone = document.getElementById("phone").value.trim();
-  const msg = document.getElementById("msg");
+function updateSummary(){
+  const box=document.getElementById("summary");
+  if(!selectedBundle){box.style.display="none";return;}
+  box.style.display="block";
+  box.innerHTML=`<b>Order Summary</b><br>Network: <b>${currentNetwork}</b><br>Bundle: <b>${selectedBundle.size}</b><br>Price: <b>GH₵ ${selectedBundle.price.toFixed(2)}</b><br>Number: <b>${document.getElementById("phone").value||"Enter number"}</b><br>Delivery: <b>${getSpeed().toUpperCase()}</b>`;
+}
 
-  if(!/^0\d{9}$/.test(phone)){
-    msg.style.color = "red";
-    msg.textContent = "Enter a correct 10-digit phone number";
-    return;
-  }
+function payOnSite(){
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const email=document.getElementById("email").value.trim();
+  if(!selectedBundle)return alert("Select a bundle first.");
+  if(!name)return alert("Enter your name.");
+  if(!email.includes("@"))return alert("Enter a valid email.");
+  if(!/^0\d{9}$/.test(phone))return alert("Enter valid 10-digit number.");
+  if(!PREFIXES[currentNetwork].includes(phone.slice(0,3)))return alert("This number does not look like "+currentNetwork+".");
 
-  const reference = "MRODURO_" + Date.now();
+  PaystackPop.setup({
+    key:PAYSTACK_PUBLIC_KEY,email:email,
+    amount:Math.round(selectedBundle.price*100),
+    currency:"GHS",ref:"MDH"+Date.now(),
+    channels:["mobile_money","card"],
+    metadata:{custom_fields:[
+      {display_name:"Name",variable_name:"name",value:name},
+      {display_name:"Phone",variable_name:"phone",value:phone},
+      {display_name:"Network",variable_name:"network",value:currentNetwork},
+      {display_name:"Bundle",variable_name:"bundle",value:selectedBundle.size}
+    ]},
+    callback:function(response){verifyPayment(response.reference,{name,phone,email});},
+    onClose:function(){alert("Payment cancelled.");}
+  }).openIframe();
+}
 
-  const handler = PaystackPop.setup({
-    key: PAYSTACK_PUBLIC_KEY,
-    email: phone + "@mrodurodatahub.com",
-    amount: Math.round(amount * 100),
-    currency: "GHS",
-    ref: reference,
-    metadata: { phone: phone, network: network, bundle: bundle },
-    callback: function(response){
-      msg.style.color = "#0b3d91";
-      msg.textContent = "Payment received. Sending your data...";
-
-      fetch("/api/verify", {
-        method: "POST",
-        headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({
-          reference: response.reference,
-          phone: phone,
-          network: network,
-          bundle: bundle,
-          amount: amount
-        })
+async function verifyPayment(reference,customer){
+  alert("Payment received, sending your data...");
+  try{
+    const res=await fetch("/api/verify",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        reference:reference,
+        phone:customer.phone,
+        network:currentNetwork,
+        bundle:selectedBundle.size,
+        amount:selectedBundle.price
       })
-      .then(function(res){ return res.json(); })
-      .then(function(data){
-        if(data.success){
-          msg.style.color = "green";
-          msg.textContent = "✅ " + data.message;
-        }else{
-          msg.style.color = "red";
-          msg.textContent = data.message + (data.reason ? ": " + data.reason : "");
-        }
-      })
-      .catch(function(){
-        msg.style.color = "red";
-        msg.textContent = "Payment received. Please contact support with reference: " + response.reference;
-      });
-    },
-    onClose: function(){
-      msg.style.color = "red";
-      msg.textContent = "Payment cancelled";
+    });
+    const data=await res.json();
+    saveOrder({id:reference,name:customer.name,phone:customer.phone,email:customer.email,network:currentNetwork,size:selectedBundle.size,price:selectedBundle.price,status:data.success?"Paid":"Processing",time:new Date().toLocaleString()});
+    if(data.success){
+      alert("✅ Payment successful!\n"+currentNetwork+" "+selectedBundle.size+" will be delivered to "+customer.phone+"\nNeed help? WhatsApp 0240464380");
+    }else{
+      alert("✅ Payment received!\nYour "+currentNetwork+" "+selectedBundle.size+" for "+customer.phone+" is being processed.\nReference: "+reference+"\nNeed help? WhatsApp 0240464380");
     }
-  });
-
-  handler.openIframe();
+  }catch(e){
+    saveOrder({id:reference,name:customer.name,phone:customer.phone,email:customer.email,network:currentNetwork,size:selectedBundle.size,price:selectedBundle.price,status:"Processing",time:new Date().toLocaleString()});
+    alert("✅ Payment received!\nYour "+currentNetwork+" "+selectedBundle.size+" for "+customer.phone+" is being processed.\nReference: "+reference+"\nNeed help? WhatsApp 0240464380");
+  }
 }
+
+let tapCount=0,tapTimer=null;
+function secretTap(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,2000);if(tapCount>=5){tapCount=0;show("adminLogin");}}
+if(window.location.hash==="#mroduro-admin")show("adminLogin");
+
+function getOrders(){return JSON.parse(localStorage.getItem("mroduroOrders")||"[]");}
+function saveOrder(o){const a=getOrders();a.unshift(o);localStorage.setItem("mroduroOrders",JSON.stringify(a));}
+function loginAdmin(){
+  if(document.getElementById("adminPassword").value!==ADMIN_PASSWORD)return alert("Wrong password.");
+  document.getElementById("speedSelect").value=getSpeed();renderAdmin();show("admin");
+}
+function renderAdmin(){
+  const orders=getOrders();
+  document.getElementById("totalOrders").textContent=orders.length;
+  document.getElementById("totalSales").textContent="GH₵"+orders.reduce((s,o)=>s+o.price,0).toFixed(2);
+  document.getElementById("paidOrders").textContent=orders.filter(o=>o.status==="Paid").length;
+  document.getElementById("deliveredOrders").textContent=orders.filter(o=>o.status==="Delivered").length;
+  document.getElementById("orders").innerHTML=orders.length?orders.map((o,i)=>`
+    <div class="order"><b>${o.id}</b> • ${o.time}<br>${o.name} • ${o.phone}<br>
+    <b>${o.network} ${o.size}</b> • GH₵ ${o.price.toFixed(2)}
+    <select onchange="changeStatus(${i},this.value)">
+      <option ${o.status==="Paid"?"selected":""}>Paid</option>
+      <option ${o.status==="Processing"?"selected":""}>Processing</option>
+      <option ${o.status==="Delivered"?"selected":""}>Delivered</option>
+      <option ${o.status==="Failed"?"selected":""}>Failed</option>
+    </select></div>`).join(""):"<p style='color:#888'>No orders yet on this device.</p>";
+}
+function changeStatus(i,s){const o=getOrders();o[i].status=s;localStorage.setItem("mroduroOrders",JSON.stringify(o));renderAdmin();}
+function clearOrders(){if(confirm("Clear all orders?")){localStorage.removeItem("mroduroOrders");renderAdmin();}}
+function getSpeed(){return localStorage.getItem("mroduroSpeed")||"fast";}
+function setSpeed(s){localStorage.setItem("mroduroSpeed",s);applySpeed();alert("Speed set to "+s.toUpperCase());}
+function applySpeed(){
+  const s=getSpeed(),box=document.getElementById("speedBox");box.className="speed "+s;
+  box.textContent=s==="fast"?"🟢 Data Delivery: FAST - usually 1-5 minutes":s==="medium"?"🟡 Data Delivery: MEDIUM - usually 5-20 minutes":"🔴 Data Delivery: SLOW - network delay";
+}
+applySpeed();
 </script>
 </body>
 </html>

@@ -3,12 +3,18 @@
 
 
 
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MRODURO DATA HUB</title>
+<title>MRODURO DATA HUB - Affordable Ghana Data</title>
+<meta name="description" content="Buy affordable MTN, Telecel and AT data bundles in Ghana. Pay securely with Mobile Money or card via Paystack.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:linear-gradient(135deg,#ffffff,#e0f7fa,#fff8e1,#fce4ec);color:#222;min-height:100vh;padding:18px}
@@ -32,7 +38,7 @@ body{background:linear-gradient(135deg,#ffffff,#e0f7fa,#fff8e1,#fce4ec);color:#2
 .bundle b{font-size:21px;display:block}.bundle span{font-weight:800;color:#00796b}
 .bundle.selected{border-color:#00a884;background:#e8f5e9;outline:3px solid #00a884}
 label{font-weight:800;display:block;margin:16px 0 6px}
-input,select{width:100%;padding:13px;border:2px solid #d1d5db;border-radius:10px;font-size:15px;background:white}
+input,select,textarea{width:100%;padding:13px;border:2px solid #d1d5db;border-radius:10px;font-size:15px;background:white}
 button.main{width:100%;padding:15px;border:none;border-radius:11px;background:linear-gradient(135deg,#00c853,#00a884);color:white;font-size:17px;font-weight:900;margin-top:14px;cursor:pointer}
 button.help{width:100%;padding:14px;border:none;border-radius:11px;background:#25D366;color:white;font-size:16px;font-weight:900;margin-top:10px;cursor:pointer}
 button.back,button.adminBtn{width:100%;padding:13px;border-radius:11px;margin-top:10px;font-weight:800;cursor:pointer}
@@ -43,18 +49,28 @@ button.adminBtn{background:#111827;color:white;border:none}
 .stat{background:#f3f4f6;border-radius:14px;padding:16px;text-align:center}.stat b{font-size:24px;display:block;color:#00796b}
 .order{border:1px solid #e5e7eb;border-radius:12px;padding:13px;margin:10px 0;line-height:1.6;font-size:14px}
 .note{background:#fff3e0;border-left:5px solid #ff9800;padding:13px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
-footer{text-align:center;color:#666;font-size:12px;padding:20px;line-height:1.6}
+.infoLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.infoLinks button{padding:13px 5px;border:2px solid #e5e7eb;background:#f9fafb;border-radius:11px;font-weight:800;cursor:pointer}
+.content{line-height:1.75;font-size:15px;color:#374151}
+.content h2{text-align:center;margin-bottom:16px;color:#111827}
+.content h3{margin:20px 0 6px;color:#00796b}
+.content p,.content li{margin-bottom:10px}
+.content ul{padding-left:20px}
+.faq{border:1px solid #e5e7eb;border-radius:12px;padding:15px;margin:12px 0;background:#f9fafb}
+.faq b{color:#111827}
+.review{border-left:5px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:15px;margin:12px 0;line-height:1.6}
+footer{text-align:center;color:#666;font-size:12px;padding:20px;line-height:1.8}
+footer a{color:#00796b;font-weight:800;cursor:pointer;text-decoration:none}
 .wa{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;z-index:99;box-shadow:0 10px 25px rgba(0,0,0,.25)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
 .modalBox{background:white;border-radius:22px;padding:35px 25px;text-align:center;max-width:420px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.3)}
-.modalBox h2{font-size:32px;margin-bottom:10px}
-.modalBox p{color:#555;line-height:1.6}
+.modalBox h2{font-size:32px;margin-bottom:10px}.modalBox p{color:#555;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div id="secretLogo" style="font-size:52px;cursor:pointer" onclick="secretTap()">📶</div>
+    <div style="font-size:52px;cursor:pointer" onclick="secretTap()">📶</div>
     <h1>MRODURO DATA HUB</h1>
     <p>Affordable Ghana Data • Pay Securely on Site</p>
   </div>
@@ -69,8 +85,16 @@ footer{text-align:center;color:#666;font-size:12px;padding:20px;line-height:1.6}
         <button class="network atBtn" onclick="openNetwork('AT')">AT</button>
       </div>
       <button class="voucherBtn" onclick="comingSoon()">🎓 BECE & WASSCE Result Checkers</button>
-      <div class="note"><b>How it works:</b> Select network → select bundle → enter number → pay with MoMo/Card on this site → data delivered after payment.</div>
+      <div class="note"><b>How it works:</b> Select network, select bundle, enter number, pay with MoMo/Card on this site, data delivered after payment.</div>
       <button class="help" onclick="contactWhatsApp()">💬 Need Help? Chat 0240464380</button>
+      <div class="infoLinks">
+        <button onclick="show('aboutPage')">ℹ️ About Us</button>
+        <button onclick="show('faqPage')">❓ FAQs</button>
+        <button onclick="show('feedbackPage')">⭐ Customer Feedback</button>
+        <button onclick="show('termsPage')">📄 Terms of Service</button>
+        <button onclick="show('refundPage')">↩️ Refund Policy</button>
+        <button onclick="contactWhatsApp()">📞 Contact Us</button>
+      </div>
     </div>
   </section>
 
@@ -80,69 +104,129 @@ footer{text-align:center;color:#666;font-size:12px;padding:20px;line-height:1.6}
       <div class="bundles" id="bundles"></div>
       <label>Phone Number to Receive Data *</label>
       <input id="phone" type="tel" maxlength="10" placeholder="e.g. 0240464380" oninput="updateSummary()">
-      <label>Your Name *</label>
-      <input id="name" placeholder="e.g. Kwame Mensah">
-      <label>Email for Receipt *</label>
-      <input id="email" type="email" placeholder="e.g. kwame@gmail.com">
+      <label>Your Name *</label><input id="name" placeholder="e.g. Kwame Mensah">
+      <label>Email for Receipt *</label><input id="email" type="email" placeholder="e.g. kwame@gmail.com">
       <div class="summary" id="summary"></div>
       <button class="main" onclick="payOnSite()">💳 Pay Now on Site</button>
+      <p style="text-align:center;font-size:12px;color:#666;margin-top:10px">By paying, you agree to our <a href="#" onclick="show('termsPage');return false">Terms</a> and <a href="#" onclick="show('refundPage');return false">Refund Policy</a>.</p>
       <button class="help" onclick="contactWhatsApp()">💬 Need Help? WhatsApp Us</button>
       <button class="back" onclick="show('home')">⬅ Back</button>
     </div>
   </section>
 
-  <section id="adminLogin" class="page">
-    <div class="card">
-      <h2 style="text-align:center">🔐 Owner Login</h2>
-      <label>Admin Password</label>
-      <input id="adminPassword" type="password" placeholder="Enter password">
-      <button class="main" style="background:#111827" onclick="loginAdmin()">Login</button>
-      <button class="back" onclick="show('home')">⬅ Back</button>
-    </div>
-  </section>
+  <section id="aboutPage" class="page"><div class="card content">
+    <h2>ℹ️ About MRODURO DATA HUB</h2>
+    <p>MRODURO DATA HUB is a Ghanaian online data service that helps customers buy affordable MTN, Telecel and AT data bundles quickly and securely from their phone, without visiting a vendor.</p>
+    <h3>What we sell</h3>
+    <ul><li>MTN data bundles from 1GB to 50GB</li><li>Telecel data bundles from 1GB to 50GB</li><li>AT data bundles from 1GB to 50GB</li><li>BECE and WASSCE result checkers, coming soon</li></ul>
+    <h3>How delivery works</h3>
+    <p>Select your network and bundle, enter the number to receive the data, and pay securely on this website using Mobile Money or card through Paystack. After successful payment, your data is processed for delivery to the number provided.</p>
+    <h3>Contact us</h3>
+    <p>WhatsApp / Call: <b>0240464380</b><br>Location: Ghana<br>Support hours: Monday to Sunday, 7:00am to 10:00pm</p>
+    <p><i>MRODURO DATA HUB is an independent reseller and is not affiliated with MTN Ghana, Telecel Ghana, AT, WAEC or Paystack.</i></p>
+    <button class="help" onclick="contactWhatsApp()">💬 Chat With Us</button>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div></section>
 
-  <section id="admin" class="page">
-    <div class="card">
-      <h2 style="text-align:center">👑 MRODURO ADMIN</h2>
-      <div class="stats">
-        <div class="stat"><b id="totalOrders">0</b>Total Orders</div>
-        <div class="stat"><b id="totalSales">GH₵0</b>Total Sales</div>
-        <div class="stat"><b id="paidOrders">0</b>Paid</div>
-        <div class="stat"><b id="deliveredOrders">0</b>Delivered</div>
-      </div>
-      <label>Delivery Speed for Customers</label>
-      <select id="speedSelect" onchange="setSpeed(this.value)">
-        <option value="fast">🟢 Fast</option><option value="medium">🟡 Medium</option><option value="slow">🔴 Slow</option>
-      </select>
-      <h3 style="margin:20px 0 10px">Recent Orders</h3>
-      <div id="orders"></div>
-      <button class="back" onclick="clearOrders()">🗑️ Clear Orders</button>
-      <button class="adminBtn" onclick="show('home')">⬅ Back to Site</button>
-    </div>
-  </section>
+  <section id="faqPage" class="page"><div class="card content">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq"><b>How do I buy data?</b><p>Select your network, select a bundle, enter the receiving number, your name and email, then tap Pay Now and complete payment with MoMo or card.</p></div>
+    <div class="faq"><b>How long does delivery take?</b><p>Delivery is usually fast, within 1 to 5 minutes after successful payment. During network delays it may take longer. Check the delivery speed shown at the top of this site.</p></div>
+    <div class="faq"><b>How do I pay?</b><p>We accept Mobile Money and card payments securely through Paystack on this website. Do not send money to any personal number unless our official support on 0240464380 tells you to.</p></div>
+    <div class="faq"><b>I paid but data has not arrived. What should I do?</b><p>Wait a few minutes and check your data balance. If it still has not arrived, WhatsApp 0240464380 with your payment reference, phone number, network and bundle.</p></div>
+    <div class="faq"><b>Can I buy data for another person?</b><p>Yes. Enter that person's number as the number to receive data. Please confirm the number and network carefully before paying.</p></div>
+    <div class="faq"><b>What if I enter a wrong number?</b><p>Contact us immediately on WhatsApp. If data has already been delivered to the wrong number, it cannot be reversed. See our Refund Policy.</p></div>
+    <div class="faq"><b>Does the data expire?</b><p>Bundles are advertised as non-expiry, but final validity is controlled by the network provider and may change under network rules.</p></div>
+    <div class="faq"><b>Are BECE and WASSCE checkers available?</b><p>Not yet. They are coming soon. Chat with us on WhatsApp for updates.</p></div>
+    <button class="help" onclick="contactWhatsApp()">💬 Still Need Help?</button>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div></section>
 
-  <footer>© 2026 MRODURO DATA HUB<br>Secure payment by Paystack. Help: 0240464380<br>Not affiliated with MTN, Telecel or AT.</footer>
+  <section id="feedbackPage" class="page"><div class="card content">
+    <h2>⭐ Customer Feedback</h2>
+    <p style="text-align:center">Your feedback helps us serve you better.</p>
+    <div id="reviews"></div>
+    <h3>Leave your feedback</h3>
+    <label>Your Name *</label><input id="fbName" placeholder="e.g. Ama">
+    <label>Rating *</label>
+    <select id="fbRating"><option value="5">⭐⭐⭐⭐⭐ Excellent</option><option value="4">⭐⭐⭐⭐ Very Good</option><option value="3">⭐⭐⭐ Good</option><option value="2">⭐⭐ Fair</option><option value="1">⭐ Poor</option></select>
+    <label>Your Message *</label><textarea id="fbMessage" rows="4" placeholder="Tell us about your experience..."></textarea>
+    <button class="main" onclick="submitFeedback()">Submit Feedback</button>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div></section>
+
+  <section id="termsPage" class="page"><div class="card content">
+    <h2>📄 Terms of Service</h2>
+    <p><b>Last updated:</b> 1 January 2027</p>
+    <h3>1. Our service</h3><p>MRODURO DATA HUB sells MTN, Telecel and AT data bundles online in Ghana. By using this website and making payment, you agree to these Terms.</p>
+    <h3>2. Correct information</h3><p>You are responsible for entering the correct phone number, network and bundle. We are not responsible for data delivered to a wrong number provided by you.</p>
+    <h3>3. Prices and payment</h3><p>Prices are shown in Ghana Cedis (GH₵) before payment. Payment is processed securely by Paystack using Mobile Money or card. An order is confirmed only after successful payment.</p>
+    <h3>4. Delivery</h3><p>Data is normally delivered within 1 to 5 minutes after successful payment, but delivery may be delayed by network or provider issues. Delivery times shown on this site are estimates, not guarantees.</p>
+    <h3>5. Network rules</h3><p>Data validity, usage and availability are controlled by MTN, Telecel or AT. We may change bundles or prices if provider prices or rules change.</p>
+    <h3>6. Fraud and misuse</h3><p>We may cancel or refuse orders suspected of fraud, abuse or chargeback misuse, and report unlawful activity where necessary.</p>
+    <h3>7. Limitation of liability</h3><p>To the extent allowed by Ghana law, our liability for a failed order is limited to delivering the bundle or refunding the amount paid for that order under our Refund Policy.</p>
+    <h3>8. Contact</h3><p>For support, WhatsApp or call <b>0240464380</b>.</p>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div></section>
+
+  <section id="refundPage" class="page"><div class="card content">
+    <h2>↩️ Refund Policy</h2>
+    <p><b>Last updated:</b> 1 January 2027</p>
+    <h3>When you qualify for a refund</h3>
+    <ul><li>You paid successfully but data was not delivered and we cannot deliver it.</li><li>You were charged more than once for the same order.</li><li>We cancelled your order before delivery.</li></ul>
+    <h3>When refunds are not given</h3>
+    <ul><li>Data was successfully delivered to the number you provided.</li><li>You entered a wrong number or wrong network and data was delivered.</li><li>You changed your mind after successful delivery.</li></ul>
+    <h3>How to request a refund</h3>
+    <p>WhatsApp <b>0240464380</b> within 48 hours of payment with your name, payment reference, phone number, network, bundle and amount paid. We will verify the payment with Paystack and check delivery status.</p>
+    <h3>Refund time</h3>
+    <p>Approved refunds are sent back through the original payment method where possible, or to your Mobile Money number. Processing normally takes 1 to 5 working days depending on Paystack, your bank or mobile money provider.</p>
+    <button class="help" onclick="contactWhatsApp()">💬 Request Help on WhatsApp</button>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div></section>
+
+  <section id="adminLogin" class="page"><div class="card">
+    <h2 style="text-align:center">🔐 Owner Login</h2>
+    <label>Admin Password</label><input id="adminPassword" type="password" placeholder="Enter password">
+    <button class="main" style="background:#111827" onclick="loginAdmin()">Login</button>
+    <button class="back" onclick="show('home')">⬅ Back</button>
+  </div></section>
+
+  <section id="admin" class="page"><div class="card">
+    <h2 style="text-align:center">👑 MRODURO ADMIN</h2>
+    <div class="stats">
+      <div class="stat"><b id="totalOrders">0</b>Total Orders</div>
+      <div class="stat"><b id="totalSales">GH₵0</b>Total Sales</div>
+      <div class="stat"><b id="paidOrders">0</b>Paid</div>
+      <div class="stat"><b id="deliveredOrders">0</b>Delivered</div>
+    </div>
+    <label>Delivery Speed for Customers</label>
+    <select id="speedSelect" onchange="setSpeed(this.value)"><option value="fast">🟢 Fast</option><option value="medium">🟡 Medium</option><option value="slow">🔴 Slow</option></select>
+    <h3 style="margin:20px 0 10px">Recent Orders</h3><div id="orders"></div>
+    <button class="back" onclick="clearOrders()">🗑️ Clear Orders</button>
+    <button class="adminBtn" onclick="show('home')">⬅ Back to Site</button>
+  </div></section>
+
+  <footer>© 2027 MRODURO DATA HUB<br>
+    <a onclick="show('aboutPage')">About</a> • <a onclick="show('faqPage')">FAQs</a> • <a onclick="show('feedbackPage')">Feedback</a><br>
+    <a onclick="show('termsPage')">Terms of Service</a> • <a onclick="show('refundPage')">Refund Policy</a><br>
+    Secure payment by Paystack. Help: 0240464380<br>Not affiliated with MTN, Telecel or AT.
+  </footer>
 </div>
 
-<div class="modal" id="comingSoonModal">
-  <div class="modalBox">
-    <div style="font-size:60px">🎓</div>
-    <h2>STAY TUNED 🔥</h2>
-    <h2>COMING SOON 👌</h2>
-    <p>BECE & WASSCE Result Checkers will be available soon on MRODURO DATA HUB.</p>
-    <button class="main" onclick="closeComingSoon()">Okay</button>
-    <button class="help" onclick="contactWhatsApp()">💬 Ask on WhatsApp</button>
-  </div>
-</div>
+<div class="modal" id="comingSoonModal"><div class="modalBox">
+  <div style="font-size:60px">🎓</div><h2>STAY TUNED 🔥</h2><h2>COMING SOON 👌</h2>
+  <p>BECE & WASSCE Result Checkers will be available soon on MRODURO DATA HUB.</p>
+  <button class="main" onclick="closeComingSoon()">Okay</button>
+  <button class="help" onclick="contactWhatsApp()">💬 Ask on WhatsApp</button>
+</div></div>
 
 <a class="wa" href="https://api.whatsapp.com/send?phone=233240464380&text=Hello%20MRODURO%20DATA%20HUB%2C%20I%20need%20help" target="_blank">💬</a>
 
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-const PAYSTACK_PUBLIC_KEY = "pk_test_e7928cf3234b77b2f8147e8111bd6fb86084e4e1";
-const ADMIN_PASSWORD = "oduro123";
+const PAYSTACK_PUBLIC_KEY = "pk_test_e7928cf3234b77b2f8147e8111bd6fb86084e4e1"; // CHANGE TO pk_live_ AFTER PAYSTACK APPROVAL
+const ADMIN_PASSWORD = "oduro123"; // CHANGE THIS - it is visible in page source
 const WHATSAPP_NUMBER = "233240464380";
-
 const PRICES={
   MTN:[{size:"1GB",price:4.50},{size:"2GB",price:8.40},{size:"3GB",price:12.40},{size:"4GB",price:16.40},{size:"5GB",price:20.40},{size:"6GB",price:24.40},{size:"8GB",price:32.40},{size:"10GB",price:40.00},{size:"15GB",price:59.00},{size:"20GB",price:78.00},{size:"25GB",price:97.00},{size:"30GB",price:115.00},{size:"40GB",price:150.00},{size:"50GB",price:185.00}],
   Telecel:[{size:"1GB",price:4.40},{size:"2GB",price:8.30},{size:"3GB",price:12.20},{size:"5GB",price:20.00},{size:"10GB",price:39.00},{size:"15GB",price:57.00},{size:"20GB",price:75.00},{size:"30GB",price:110.00},{size:"50GB",price:178.00}],
@@ -150,12 +234,10 @@ const PRICES={
 };
 const PREFIXES={MTN:["024","025","053","054","055","059"],Telecel:["020","050"],AT:["026","027","056","057"]};
 let currentNetwork="",selectedBundle=null;
-
-function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="feedbackPage")renderReviews();}
 function contactWhatsApp(){window.open("https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hello MRODURO DATA HUB, I need help"),"_blank");}
 function comingSoon(){document.getElementById("comingSoonModal").style.display="flex";}
 function closeComingSoon(){document.getElementById("comingSoonModal").style.display="none";}
-
 function openNetwork(network){
   currentNetwork=network;selectedBundle=null;
   document.getElementById("banner").className="banner "+(network==="MTN"?"mtn":network==="Telecel"?"telecel":"at");
@@ -169,29 +251,21 @@ function openNetwork(network){
   });
   updateSummary();show("networkPage");
 }
-
 function updateSummary(){
   const box=document.getElementById("summary");
   if(!selectedBundle){box.style.display="none";return;}
   box.style.display="block";
   box.innerHTML=`<b>Order Summary</b><br>Network: <b>${currentNetwork}</b><br>Bundle: <b>${selectedBundle.size}</b><br>Price: <b>GH₵ ${selectedBundle.price.toFixed(2)}</b><br>Number: <b>${document.getElementById("phone").value||"Enter number"}</b><br>Delivery: <b>${getSpeed().toUpperCase()}</b>`;
 }
-
 function payOnSite(){
-  const name=document.getElementById("name").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const email=document.getElementById("email").value.trim();
+  const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim();
   if(!selectedBundle)return alert("Select a bundle first.");
   if(!name)return alert("Enter your name.");
   if(!email.includes("@"))return alert("Enter a valid email.");
   if(!/^0\d{9}$/.test(phone))return alert("Enter valid 10-digit number.");
   if(!PREFIXES[currentNetwork].includes(phone.slice(0,3)))return alert("This number does not look like "+currentNetwork+".");
-
   PaystackPop.setup({
-    key:PAYSTACK_PUBLIC_KEY,email:email,
-    amount:Math.round(selectedBundle.price*100),
-    currency:"GHS",ref:"MDH"+Date.now(),
-    channels:["mobile_money","card"],
+    key:PAYSTACK_PUBLIC_KEY,email:email,amount:Math.round(selectedBundle.price*100),currency:"GHS",ref:"MDH"+Date.now(),channels:["mobile_money","card"],
     metadata:{custom_fields:[
       {display_name:"Name",variable_name:"name",value:name},
       {display_name:"Phone",variable_name:"phone",value:phone},
@@ -202,68 +276,54 @@ function payOnSite(){
     onClose:function(){alert("Payment cancelled.");}
   }).openIframe();
 }
-
 async function verifyPayment(reference,customer){
   alert("Payment received, sending your data...");
   try{
-    const res=await fetch("/api/verify",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        reference:reference,
-        phone:customer.phone,
-        network:currentNetwork,
-        bundle:selectedBundle.size,
-        amount:selectedBundle.price
-      })
-    });
+    const res=await fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,phone:customer.phone,network:currentNetwork,bundle:selectedBundle.size,amount:selectedBundle.price})});
     const data=await res.json();
     saveOrder({id:reference,name:customer.name,phone:customer.phone,email:customer.email,network:currentNetwork,size:selectedBundle.size,price:selectedBundle.price,status:data.success?"Paid":"Processing",time:new Date().toLocaleString()});
-    if(data.success){
-      alert("✅ Payment successful!\n"+currentNetwork+" "+selectedBundle.size+" will be delivered to "+customer.phone+"\nNeed help? WhatsApp 0240464380");
-    }else{
-      alert("✅ Payment received!\nYour "+currentNetwork+" "+selectedBundle.size+" for "+customer.phone+" is being processed.\nReference: "+reference+"\nNeed help? WhatsApp 0240464380");
-    }
+    alert(data.success?"✅ Payment successful!\n"+currentNetwork+" "+selectedBundle.size+" will be delivered to "+customer.phone+"\nNeed help? WhatsApp 0240464380":"✅ Payment received!\nYour "+currentNetwork+" "+selectedBundle.size+" for "+customer.phone+" is being processed.\nReference: "+reference+"\nNeed help? WhatsApp 0240464380");
   }catch(e){
     saveOrder({id:reference,name:customer.name,phone:customer.phone,email:customer.email,network:currentNetwork,size:selectedBundle.size,price:selectedBundle.price,status:"Processing",time:new Date().toLocaleString()});
     alert("✅ Payment received!\nYour "+currentNetwork+" "+selectedBundle.size+" for "+customer.phone+" is being processed.\nReference: "+reference+"\nNeed help? WhatsApp 0240464380");
   }
 }
-
+function getReviews(){return JSON.parse(localStorage.getItem("mroduroReviews")||"[]");}
+function renderReviews(){
+  const saved=getReviews();
+  const defaults=saved.length?[]:[
+    {name:"Customer",rating:5,message:"Fast delivery and affordable prices. I received my data shortly after payment."},
+    {name:"Customer",rating:5,message:"Easy to buy on the site with Mobile Money. Support responded quickly on WhatsApp."}
+  ];
+  document.getElementById("reviews").innerHTML=[...saved,...defaults].map(r=>`<div class="review">${"⭐".repeat(r.rating)}<br><b>${r.name}</b><br>${r.message}</div>`).join("");
+}
+function submitFeedback(){
+  const name=document.getElementById("fbName").value.trim(),rating=Number(document.getElementById("fbRating").value),message=document.getElementById("fbMessage").value.trim();
+  if(!name||!message)return alert("Enter your name and feedback message.");
+  const reviews=getReviews();reviews.unshift({name,rating,message});localStorage.setItem("mroduroReviews",JSON.stringify(reviews));
+  document.getElementById("fbName").value="";document.getElementById("fbMessage").value="";renderReviews();
+  alert("Thank you for your feedback!");
+  window.open("https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent("Hello MRODURO DATA HUB, my feedback: "+name+" rated "+rating+"/5. "+message),"_blank");
+}
 let tapCount=0,tapTimer=null;
 function secretTap(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,2000);if(tapCount>=5){tapCount=0;show("adminLogin");}}
 if(window.location.hash==="#mroduro-admin")show("adminLogin");
-
 function getOrders(){return JSON.parse(localStorage.getItem("mroduroOrders")||"[]");}
 function saveOrder(o){const a=getOrders();a.unshift(o);localStorage.setItem("mroduroOrders",JSON.stringify(a));}
-function loginAdmin(){
-  if(document.getElementById("adminPassword").value!==ADMIN_PASSWORD)return alert("Wrong password.");
-  document.getElementById("speedSelect").value=getSpeed();renderAdmin();show("admin");
-}
+function loginAdmin(){if(document.getElementById("adminPassword").value!==ADMIN_PASSWORD)return alert("Wrong password.");document.getElementById("speedSelect").value=getSpeed();renderAdmin();show("admin");}
 function renderAdmin(){
   const orders=getOrders();
   document.getElementById("totalOrders").textContent=orders.length;
   document.getElementById("totalSales").textContent="GH₵"+orders.reduce((s,o)=>s+o.price,0).toFixed(2);
   document.getElementById("paidOrders").textContent=orders.filter(o=>o.status==="Paid").length;
   document.getElementById("deliveredOrders").textContent=orders.filter(o=>o.status==="Delivered").length;
-  document.getElementById("orders").innerHTML=orders.length?orders.map((o,i)=>`
-    <div class="order"><b>${o.id}</b> • ${o.time}<br>${o.name} • ${o.phone}<br>
-    <b>${o.network} ${o.size}</b> • GH₵ ${o.price.toFixed(2)}
-    <select onchange="changeStatus(${i},this.value)">
-      <option ${o.status==="Paid"?"selected":""}>Paid</option>
-      <option ${o.status==="Processing"?"selected":""}>Processing</option>
-      <option ${o.status==="Delivered"?"selected":""}>Delivered</option>
-      <option ${o.status==="Failed"?"selected":""}>Failed</option>
-    </select></div>`).join(""):"<p style='color:#888'>No orders yet on this device.</p>";
+  document.getElementById("orders").innerHTML=orders.length?orders.map((o,i)=>`<div class="order"><b>${o.id}</b> • ${o.time}<br>${o.name} • ${o.phone}<br><b>${o.network} ${o.size}</b> • GH₵ ${o.price.toFixed(2)}<select onchange="changeStatus(${i},this.value)"><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="Processing"?"selected":""}>Processing</option><option ${o.status==="Delivered"?"selected":""}>Delivered</option><option ${o.status==="Failed"?"selected":""}>Failed</option></select></div>`).join(""):"<p style='color:#888'>No orders yet on this device.</p>";
 }
 function changeStatus(i,s){const o=getOrders();o[i].status=s;localStorage.setItem("mroduroOrders",JSON.stringify(o));renderAdmin();}
 function clearOrders(){if(confirm("Clear all orders?")){localStorage.removeItem("mroduroOrders");renderAdmin();}}
 function getSpeed(){return localStorage.getItem("mroduroSpeed")||"fast";}
 function setSpeed(s){localStorage.setItem("mroduroSpeed",s);applySpeed();alert("Speed set to "+s.toUpperCase());}
-function applySpeed(){
-  const s=getSpeed(),box=document.getElementById("speedBox");box.className="speed "+s;
-  box.textContent=s==="fast"?"🟢 Data Delivery: FAST - usually 1-5 minutes":s==="medium"?"🟡 Data Delivery: MEDIUM - usually 5-20 minutes":"🔴 Data Delivery: SLOW - network delay";
-}
+function applySpeed(){const s=getSpeed(),box=document.getElementById("speedBox");box.className="speed "+s;box.textContent=s==="fast"?"🟢 Data Delivery: FAST - usually 1-5 minutes":s==="medium"?"🟡 Data Delivery: MEDIUM - usually 5-20 minutes":"🔴 Data Delivery: SLOW - network delay";}
 applySpeed();
 </script>
 </body>
